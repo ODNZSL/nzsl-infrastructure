@@ -8,7 +8,7 @@ provider "aws" {
 }
 
 locals {
-  files_cloudfront_domain = "share-uat-files.nzslshare.nz"
+  files_cloudfront_host   = "share-uat-files.nzslshare.nz"
   files_cloudfront_key_id = "K1RBTTE7LR2SUE"
 }
 
@@ -19,7 +19,7 @@ locals {
 module "cert" {
   source = "../../../modules/acm/validated_with_cloudflare"
 
-  primary_domain_name     = local.files_cloudfront_domain
+  primary_domain_name     = local.files_cloudfront_host
   primary_domain_zone_id  = data.cloudflare_zone.nzslshare_nz.id
   secondary_domains       = {}
   name_prefix_pascal_case = "${local.name_prefix_pascal_case}CloudFront"
@@ -60,7 +60,7 @@ resource "aws_cloudfront_distribution" "files" {
   http_version    = "http2and3"
   price_class     = "PriceClass_All"
 
-  aliases = [local.files_cloudfront_domain]
+  aliases = [local.files_cloudfront_host]
 
   default_cache_behavior {
     allowed_methods  = ["GET", "HEAD"]

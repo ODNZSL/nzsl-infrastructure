@@ -7,7 +7,7 @@ resource "heroku_app" "app" {
 
   config_vars = {
     AWS_CLOUDFRONT_KEY_PAIR_ID = local.files_cloudfront_key_id
-    AWS_CLOUDFRONT_DOMAIN      = local.files_cloudfront_domain
+    AWS_CLOUDFRONT_HOST        = local.files_cloudfront_host
     AWS_STORAGE_BUCKET_NAME    = aws_s3_bucket.media.id,
     ALLOWED_HOSTS              = "signbank.${data.cloudflare_zone.nzsl_nz.name}"
     DJANGO_SETTINGS_MODULE     = "signbank.settings.production"
